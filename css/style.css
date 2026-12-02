@@ -148,3 +148,294 @@ body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidd
     .newsletter-form { flex-direction:column; }
     .newsletter-form input { width:100%; }
 }
+
+
+/* ===== 1. BASE ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', sans-serif; }
+body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidden; }
+.container { width:100%; max-width:1200px; margin:0 auto; padding:0 20px; }
+a { text-decoration:none; }
+
+/* ===== 2. NAVBAR ===== */
+.navbar { position:sticky; top:0; left:0; width:100%; background:rgba(255,255,255,0.85); backdrop-filter:blur(12px); border-bottom:1px solid #e2e8f0; z-index:1000; }
+.nav-container { display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; padding:15px 20px; }
+.brand-logo { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:1.4rem; color:#1e293b; }
+.logo-icon { font-size:1.5rem; }
+.logo-text span { color:#008cff; }
+.nav-links { display:flex; gap:24px; align-items:center; }
+.nav-links a { text-decoration:none; color:#64748b; font-weight:500; font-size:0.95rem; }
+.nav-links a:hover, .nav-links a.active { color:#008cff; }
+.nav-actions { display:flex; align-items:center; gap:15px; }
+
+/* ===== 3. BUTTONS ===== */
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 24px; font-weight:600; font-size:0.95rem; border-radius:8px; border:none; cursor:pointer; text-decoration:none; }
+.btn-primary { background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; box-shadow:0 4px 15px rgba(0,140,255,0.3); }
+.btn-primary:hover { transform:translateY(-2px); }
+.btn-sm { padding:6px 16px; font-size:0.85rem; }
+
+/* ===== 4. BUSES PAGE LAYOUT ===== */
+.page-container { padding:30px 0 60px 0; }
+.page-header-banner { background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; border-radius:16px; padding:35px 30px; margin-bottom:25px; }
+.page-header-banner h1 { font-size:2rem; font-weight:800; margin-bottom:6px; }
+.page-header-banner p { color:#e0f2fe; font-size:1rem; }
+
+/* Search Modifier */
+.search-modifier-card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:20px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); margin-bottom:25px; }
+.inline-search-grid { display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:15px; align-items:end; }
+.inline-search-grid label { display:block; font-size:0.75rem; font-weight:700; color:#64748b; text-transform:uppercase; margin-bottom:6px; letter-spacing:0.5px; }
+.inline-search-grid input { padding:12px; border-radius:8px; border:1px solid #e2e8f0; background:#f8fafc; color:#1e293b; font-size:0.95rem; outline:none; width:100%; }
+.inline-search-grid input:focus { border-color:#008cff; box-shadow:0 0 0 3px rgba(0,140,255,0.15); }
+.inline-search-grid .btn { padding:12px 28px; white-space:nowrap; }
+
+/* Buses Layout - Filter + List */
+.buses-layout { display:grid; grid-template-columns:260px 1fr; gap:25px; align-items:start; }
+.buses-filter { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:22px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); position:sticky; top:90px; }
+.buses-filter h3 { font-size:1.15rem; font-weight:800; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid #e2e8f0; }
+.buses-filter h4 { font-size:0.9rem; font-weight:700; color:#1e293b; margin:15px 0 10px 0; }
+.buses-filter label { display:flex; align-items:center; gap:8px; font-size:0.9rem; color:#475569; margin-bottom:8px; cursor:pointer; }
+.buses-filter input { accent-color:#008cff; width:16px; height:16px; cursor:pointer; }
+
+.buses-list { display:flex; flex-direction:column; gap:18px; }
+
+/* Bus Card */
+.bus-box { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:22px 25px; display:flex; justify-content:space-between; align-items:center; gap:20px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); }
+.bus-box:hover { transform:translateY(-3px); border-color:#bae6fd; box-shadow:0 15px 30px -5px rgba(0,140,255,0.15); }
+.bus-left h3 { font-size:1.1rem; font-weight:700; margin-bottom:6px; color:#1e293b; }
+.bus-left p { color:#64748b; font-size:0.9rem; margin-bottom:8px; }
+.bus-left span { display:inline-block; background:#f1f5f9; color:#475569; font-size:0.8rem; font-weight:500; padding:4px 10px; border-radius:20px; }
+.bus-right { text-align:right; min-width:130px; display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+.bus-right h2 { font-size:1.5rem; font-weight:800; color:#008cff; }
+.bus-right span { font-size:0.8rem; color:#64748b; font-weight:600; }
+.book-btn { display:inline-block; margin-top:8px; background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; padding:9px 20px; border-radius:8px; font-weight:600; font-size:0.9rem; box-shadow:0 4px 15px rgba(0,140,255,0.3); }
+.book-btn:hover { transform:translateY(-2px); }
+
+/* ===== 5. FOOTER ===== */
+.footer { background:#0f172a; color:#94a3b8; padding:30px 0 20px 0; margin-top:20px; }
+.footer-bottom { border-top:1px solid #334155; padding-top:20px; text-align:center; font-size:0.85rem; }
+
+/* ===== 6. LOADER + TOAST ===== */
+.toast-container { position:fixed; top:90px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; }
+.toast { background:#fff; color:#1e293b; padding:15px 25px; border-radius:8px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); border-left:4px solid #008cff; font-size:0.95rem; font-weight:600; }
+.loader-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:#fff; display:flex; align-items:center; justify-content:center; z-index:9999; }
+.loader-spinner { width:50px; height:50px; border:4px solid #e2e8f0; border-top:4px solid #008cff; border-radius:50%; animation:spin 0.8s linear infinite; }
+
+
+/* ===== ANIMATIONS FOR BUSES PAGE ===== */
+
+/* 1. Smooth Transitions */
+.btn,
+.book-btn,
+.bus-box,
+.nav-links a,
+.buses-filter label,
+.inline-search-grid input {
+    transition: all 0.3s ease;
+}
+
+/* 2. Loader Spinner */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 3. Page Load Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-header-banner,
+.search-modifier-card,
+.buses-filter {
+    animation: fadeInUp 0.4s ease both;
+}
+
+.bus-box {
+    animation: fadeInUp 0.4s ease both;
+}
+
+/* Stagger effect for bus list */
+.buses-list .bus-box:nth-child(1) { animation-delay: 0.05s; }
+.buses-list .bus-box:nth-child(2) { animation-delay: 0.10s; }
+.buses-list .bus-box:nth-child(3) { animation-delay: 0.15s; }
+.buses-list .bus-box:nth-child(4) { animation-delay: 0.20s; }
+.buses-list .bus-box:nth-child(5) { animation-delay: 0.25s; }
+
+/* 4. Hover Animations - already handled by transition, just transform here */
+.btn-primary:hover,
+.book-btn:hover {
+    transform: translateY(-2px);
+}
+
+.bus-box:hover {
+    transform: translateY(-3px);
+}
+
+/* 5. Toast Slide-in */
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.toast {
+    animation: toastIn 0.3s ease both;
+}
+
+
+/* ===== 3. CABS LIST ===== */
+.cabs-layout { display:flex; gap:25px; align-items:flex-start; margin-top:30px; }
+.cabs-filter { width:280px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; }
+.cabs-filter h3 { font-size:18px; margin-bottom:15px; color:#1e293b; }
+.cabs-filter h4 { font-size:14px; color:#64748b; margin:15px 0 10px 0; }
+.cabs-filter label { font-size:14px; color:#1e293b; line-height:28px; cursor:pointer; }
+.cabs-list { flex:1; display:flex; flex-direction:column; gap:20px; }
+.cab-box { display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:25px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); }
+.cab-box:hover { border-color:#008cff; }
+.cab-left h3 { font-size:19px; color:#1e293b; margin-bottom:6px; }
+.cab-left p { font-size:14px; color:#64748b; margin-bottom:6px; }
+.cab-left span { font-size:13px; color:#64748b; }
+.cab-right { text-align:right; min-width:140px; }
+.cab-right h2 { font-size:26px; color:#008cff; }
+.cab-right span { display:block; font-size:13px; color:#64748b; margin-bottom:10px; }
+.book-btn { display:inline-block; background:#008cff; color:#fff; text-decoration:none; padding:8px 18px; border-radius:8px; font-size:14px; font-weight:600; }
+.book-btn:hover { background:#0070cc; }
+
+/* ===== 5. HOLIDAYS LIST - ONLY THIS PAGE ===== */
+.holidays-layout { display:flex; gap:25px; align-items:flex-start; margin-top:30px; }
+.holidays-filter { width:280px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; }
+.holidays-filter h3 { font-size:18px; margin-bottom:15px; color:#1e293b; }
+.holidays-filter h4 { font-size:14px; color:#64748b; margin:15px 0 10px 0; }
+.holidays-filter label { font-size:14px; color:#1e293b; line-height:28px; cursor:pointer; }
+.holidays-list { flex:1; display:flex; flex-direction:column; gap:20px; }
+.holiday-box { display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:25px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); }
+.holiday-box:hover { border-color:#008cff; }
+.holiday-left h3 { font-size:19px; color:#1e293b; margin-bottom:6px; }
+.holiday-left p { font-size:14px; color:#64748b; margin-bottom:6px; }
+.holiday-left span { font-size:13px; color:#64748b; }
+.holiday-right { text-align:right; min-width:140px; }
+.holiday-right h2 { font-size:26px; color:#008cff; }
+.holiday-right span { display:block; font-size:13px; color:#64748b; margin-bottom:10px; }
+.book-btn { display:inline-block; background:#008cff; color:#fff; text-decoration:none; padding:8px 18px; border-radius:8px; font-size:14px; font-weight:600; }
+.book-btn:hover { background:#0070cc; }
+
+
+/* ===== 1. BASE ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', sans-serif; }
+body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidden; }
+
+/* ===== 2. NAVBAR ===== */
+.navbar { position:sticky; top:0; left:0; width:100%; background:rgba(255,255,255,0.85); backdrop-filter:blur(12px); border-bottom:1px solid #e2e8f0; z-index:1000; }
+.nav-container { display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; padding:15px 20px; }
+.brand-logo { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:1.4rem; color:#1e293b; }
+.logo-text span { color:#008cff; }
+.nav-links { display:flex; gap:24px; align-items:center; }
+.nav-links a { text-decoration:none; color:#64748b; font-weight:500; font-size:0.95rem; }
+.nav-links a:hover, .nav-links a.active { color:#008cff; }
+.nav-actions { display:flex; align-items:center; gap:15px; }
+
+/* ===== 3. BUTTONS ===== */
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 24px; font-weight:600; font-size:0.95rem; border-radius:8px; border:none; cursor:pointer; text-decoration:none; }
+.btn-primary { background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; box-shadow:0 4px 15px rgba(0,140,255,0.3); }
+.btn-primary:hover { transform:translateY(-2px); }
+.btn-outline { background:transparent; border:1px solid #e2e8f0; color:#1e293b; }
+.btn-outline:hover { border-color:#008cff; color:#008cff; }
+.btn-sm { padding:6px 16px; font-size:0.85rem; }
+
+/* ===== 4. MODAL - MAIN PART OF THIS PAGE ===== */
+.modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.6); backdrop-filter:blur(5px); display:flex; align-items:center; justify-content:center; z-index:2000; padding:20px; }
+.modal-card { background:#fff; width:100%; max-width:500px; padding:30px; border-radius:16px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); border:1px solid #e2e8f0; max-height:90vh; overflow-y:auto; }
+.modal-card h2 { margin-bottom:20px; font-size:1.5rem; color:#1e293b; }
+#modal-item-summary { margin-bottom:20px; padding:15px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; font-size:0.95rem; }
+#modal-item-summary p { color:#1e293b; line-height:1.7; }
+
+/* ===== 5. FORM INSIDE MODAL ===== */
+.form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:15px; }
+.form-group label { font-size:0.8rem; font-weight:700; color:#64748b; text-transform:uppercase; }
+.form-group input, .form-group select { padding:12px; border-radius:8px; border:1px solid #e2e8f0; background:#f8fafc; font-size:0.95rem; outline:none; width:100%; }
+.form-group input:focus, .form-group select:focus { border-color:#008cff; box-shadow:0 0 0 3px rgba(0,140,255,0.15); }
+.promo-row { display:flex; gap:10px; }
+.promo-row input { flex:1; }
+
+/* ===== 6. PRICING + ACTIONS ===== */
+.modal-pricing-summary { margin:20px 0; padding:15px; background:rgba(0,140,255,0.05); border-radius:8px; font-size:1rem; }
+.modal-pricing-summary p { display:flex; justify-content:space-between; margin-bottom:5px; }
+.modal-actions { display:flex; justify-content:flex-end; gap:15px; }
+
+/* ===== 7. MOBILE ===== */
+@media (max-width:768px){
+    .nav-container{ flex-direction:column; gap:12px; }
+    .nav-links{ flex-wrap:wrap; justify-content:center; gap:12px; }
+    .modal-card{ padding:20px; }
+    .modal-actions{ flex-direction:column; }
+    .modal-actions .btn{ width:100%; }
+}
+
+
+/* ===== 1. BASE ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', sans-serif; }
+body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidden; }
+
+/* ===== 2. NAVBAR ===== */
+.navbar { position:sticky; top:0; left:0; width:100%; background:rgba(255,255,255,0.85); backdrop-filter:blur(12px); border-bottom:1px solid #e2e8f0; z-index:1000; }
+.nav-container { display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; padding:15px 20px; }
+.brand-logo { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:1.4rem; color:#1e293b; }
+.logo-text span { color:#008cff; }
+.nav-links { display:flex; gap:24px; align-items:center; }
+.nav-links a { text-decoration:none; color:#64748b; font-weight:500; font-size:0.95rem; }
+.nav-links a:hover, .nav-links a.active { color:#008cff; }
+.nav-actions { display:flex; align-items:center; gap:15px; }
+
+/* ===== 3. BUTTONS ===== */
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 24px; font-weight:600; font-size:0.95rem; border-radius:8px; border:none; cursor:pointer; text-decoration:none; }
+.btn-primary { background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; box-shadow:0 4px 15px rgba(0,140,255,0.3); }
+.btn-primary:hover { transform:translateY(-2px); }
+.btn-outline { background:transparent; border:1px solid #e2e8f0; color:#1e293b; }
+.btn-outline:hover { border-color:#008cff; color:#008cff; }
+.btn-sm { padding:6px 16px; font-size:0.85rem; }
+
+/* ===== 4. MODAL - MAIN PART OF THIS PAGE ===== */
+.modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.6); backdrop-filter:blur(5px); display:flex; align-items:center; justify-content:center; z-index:2000; padding:20px; }
+.modal-card { background:#fff; width:100%; max-width:500px; padding:30px; border-radius:16px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); border:1px solid #e2e8f0; max-height:90vh; overflow-y:auto; }
+.modal-card h2 { margin-bottom:20px; font-size:1.5rem; color:#1e293b; }
+#modal-item-summary { margin-bottom:20px; padding:15px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; font-size:0.95rem; }
+#modal-item-summary p { color:#1e293b; line-height:1.7; }
+
+/* ===== 5. FORM INSIDE MODAL ===== */
+.form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:15px; }
+.form-group label { font-size:0.8rem; font-weight:700; color:#64748b; text-transform:uppercase; }
+.form-group input, .form-group select { padding:12px; border-radius:8px; border:1px solid #e2e8f0; background:#f8fafc; font-size:0.95rem; outline:none; width:100%; }
+.form-group input:focus, .form-group select:focus { border-color:#008cff; box-shadow:0 0 0 3px rgba(0,140,255,0.15); }
+.promo-row { display:flex; gap:10px; }
+.promo-row input { flex:1; }
+
+/* ===== 6. PRICING + ACTIONS ===== */
+.modal-pricing-summary { margin:20px 0; padding:15px; background:rgba(0,140,255,0.05); border-radius:8px; font-size:1rem; }
+.modal-pricing-summary p { display:flex; justify-content:space-between; margin-bottom:5px; }
+.modal-actions { display:flex; justify-content:flex-end; gap:15px; }
+
+/* ===== 7. LOADER + TOAST ===== */
+.loader-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:#fff; display:flex; align-items:center; justify-content:center; z-index:9999; }
+.loader-spinner { width:50px; height:50px; border:4px solid #e2e8f0; border-top:4px solid #008cff; border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+.toast-container { position:fixed; top:90px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; }
+
+/* ===== 8. MOBILE ===== */
+@media (max-width:768px){
+    .nav-container{ flex-direction:column; gap:12px; }
+    .nav-links{ flex-wrap:wrap; justify-content:center; gap:12px; }
+    .modal-card{ padding:20px; }
+    .modal-actions{ flex-direction:column; }
+    .modal-actions .btn{ width:100%; }
+}
