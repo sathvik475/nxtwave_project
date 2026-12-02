@@ -439,3 +439,148 @@ body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidd
     .modal-actions{ flex-direction:column; }
     .modal-actions .btn{ width:100%; }
 }
+
+
+/* ===== 1. BASE ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', sans-serif; }
+body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidden; }
+.container { width:100%; max-width:1200px; margin:0 auto; padding:0 20px; }
+
+/* ===== 2. NAVBAR ===== */
+.navbar { position:sticky; top:0; left:0; width:100%; background:rgba(255,255,255,0.85); backdrop-filter:blur(12px); border-bottom:1px solid #e2e8f0; z-index:1000; }
+.nav-container { display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; padding:15px 20px; }
+.brand-logo { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:1.4rem; color:#1e293b; }
+.logo-text span { color:#008cff; }
+.nav-links { display:flex; gap:24px; align-items:center; }
+.nav-links a { text-decoration:none; color:#64748b; font-weight:500; font-size:0.95rem; }
+.nav-links a:hover, .nav-links a.active { color:#008cff; }
+.nav-actions { display:flex; align-items:center; gap:15px; }
+
+/* ===== 3. BUTTONS ===== */
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 24px; font-weight:600; font-size:0.95rem; border-radius:8px; border:none; cursor:pointer; text-decoration:none; }
+.btn-primary { background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; box-shadow:0 4px 15px rgba(0,140,255,0.3); }
+.btn-primary:hover { transform:translateY(-2px); }
+.btn-outline { background:transparent; border:1px solid #e2e8f0; color:#1e293b; }
+.btn-outline:hover { border-color:#008cff; color:#008cff; }
+.btn-sm { padding:6px 16px; font-size:0.85rem; }
+
+/* ===== 4. PAGE HEADER ===== */
+.page-container { padding:40px 20px; min-height:80vh; }
+.page-header-banner { margin-bottom:30px; }
+.page-header-banner h1 { font-size:2.2rem; font-weight:800; margin-bottom:5px; }
+.page-header-banner p { color:#64748b; }
+
+/* ===== 5. MY BOOKINGS LIST - MAIN PART ===== */
+.bookings-list { display:flex; flex-direction:column; gap:20px; margin-top:30px; }
+.booking-box { display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:25px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); }
+.booking-box:hover { border-color:#008cff; }
+.booking-left h3 { font-size:19px; color:#1e293b; margin:8px 0 6px 0; }
+.booking-left p { font-size:14px; color:#64748b; margin-bottom:4px; }
+.booking-tag { display:inline-block; background:rgba(0,140,255,0.1); color:#008cff; font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; text-transform:uppercase; }
+.booking-right { text-align:right; min-width:150px; }
+.booking-right h2 { font-size:26px; color:#008cff; margin:10px 0; }
+.status-confirmed { display:inline-block; background:#dcfce7; color:#16a34a; font-size:12px; font-weight:700; padding:4px 12px; border-radius:20px; }
+.bookings-actions { margin-top:30px; display:flex; gap:15px; }
+
+/* ===== 6. FOOTER ===== */
+.footer { background:#0f172a; color:#94a3b8; padding:60px 0 20px 0; }
+.footer-bottom { border-top:1px solid #334155; padding-top:20px; text-align:center; font-size:0.85rem; }
+
+/* ===== 7. MOBILE ===== */
+@media (max-width:900px){
+    .booking-box{ flex-direction:column; align-items:flex-start; }
+    .booking-right{ text-align:left; width:100%; display:flex; justify-content:space-between; align-items:center; }
+}
+@media (max-width:768px){
+    .nav-container{ flex-direction:column; gap:12px; }
+    .nav-links{ flex-wrap:wrap; justify-content:center; gap:12px; }
+}
+
+
+/* ===== 1. BASE ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', sans-serif; }
+body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidden; }
+
+/* ===== 2. BUTTONS ===== */
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 24px; font-weight:600; font-size:0.95rem; border-radius:8px; border:none; cursor:pointer; text-decoration:none; }
+.btn-primary { background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; box-shadow:0 4px 15px rgba(0,140,255,0.3); }
+.btn-primary:hover { transform:translateY(-2px); }
+.btn-glow { box-shadow:0 4px 20px rgba(0,140,255,0.4); }
+
+/* ===== 3. BRAND LOGO ===== */
+.brand-logo { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:1.4rem; color:#1e293b; }
+.logo-text span { color:#008cff; }
+
+/* ===== 4. AUTH PAGE - MAIN PART ===== */
+.auth-page-body { background:linear-gradient(135deg,rgba(0,140,255,0.1),rgba(255,94,98,0.1)); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+.auth-card-container { width:100%; max-width:450px; background:#fff; border:1px solid #e2e8f0; padding:40px; border-radius:20px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); }
+.auth-header { text-align:center; margin-bottom:25px; }
+.auth-header h2 { font-size:1.6rem; font-weight:800; margin-bottom:6px; }
+.auth-header p { color:#64748b; font-size:0.95rem; }
+.auth-tabs { display:flex; border-bottom:1px solid #e2e8f0; margin-bottom:25px; }
+.auth-tab-btn { flex:1; background:none; border:none; padding:12px; font-weight:700; color:#64748b; cursor:pointer; border-bottom:2px solid transparent; text-align:center; text-decoration:none; }
+.auth-tab-btn.active { color:#008cff; border-color:#008cff; }
+.auth-form { display:none; flex-direction:column; gap:15px; }
+.auth-form.active { display:flex; }
+
+/* ===== 5. FORM ===== */
+.form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:15px; }
+.form-group label { font-size:0.8rem; font-weight:700; color:#64748b; text-transform:uppercase; }
+.form-group input { padding:12px; border-radius:8px; border:1px solid #e2e8f0; background:#f8fafc; color:#1e293b; font-size:0.95rem; outline:none; width:100%; }
+.form-group input:focus { border-color:#008cff; box-shadow:0 0 0 3px rgba(0,140,255,0.15); }
+/* Checkbox row - Terms */
+.form-group label:has(input[type="checkbox"]) { flex-direction:row; align-items:center; gap:8px; text-transform:none; font-size:0.9rem; font-weight:500; color:#1e293b; }
+.form-group label:has(input[type="checkbox"]) input { width:auto; padding:0; }
+.signup-link { text-align:center; font-size:0.9rem; color:#64748b; }
+.signup-link a { color:#008cff; text-decoration:none; font-weight:700; }
+
+/* ===== 6. TOAST ===== */
+.toast-container { position:fixed; top:90px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; }
+
+/* ===== 7. MOBILE ===== */
+@media (max-width:480px){
+    .auth-card-container{ padding:25px 20px; }
+}
+
+
+/* ===== 1. BASE ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', sans-serif; }
+body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidden; }
+
+/* ===== 2. BUTTONS ===== */
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 24px; font-weight:600; font-size:0.95rem; border-radius:8px; border:none; cursor:pointer; text-decoration:none; }
+.btn-primary { background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; box-shadow:0 4px 15px rgba(0,140,255,0.3); }
+.btn-primary:hover { transform:translateY(-2px); }
+.btn-glow { box-shadow:0 4px 20px rgba(0,140,255,0.4); }
+
+/* ===== 3. BRAND LOGO - used in auth-header ===== */
+.brand-logo { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:1.4rem; color:#1e293b; }
+.logo-text span { color:#008cff; }
+
+/* ===== 4. AUTH PAGE - MAIN PART OF THIS PAGE ===== */
+.auth-page-body { background:linear-gradient(135deg,rgba(0,140,255,0.1),rgba(255,94,98,0.1)); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+.auth-card-container { width:100%; max-width:450px; background:#fff; border:1px solid #e2e8f0; padding:40px; border-radius:20px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); }
+.auth-header { text-align:center; margin-bottom:25px; }
+.auth-header h2 { font-size:1.6rem; font-weight:800; margin-bottom:6px; }
+.auth-header p { color:#64748b; font-size:0.95rem; }
+.auth-tabs { display:flex; border-bottom:1px solid #e2e8f0; margin-bottom:25px; }
+.auth-tab-btn { flex:1; background:none; border:none; padding:12px; font-weight:700; color:#64748b; cursor:pointer; border-bottom:2px solid transparent; text-align:center; text-decoration:none; }
+.auth-tab-btn.active { color:#008cff; border-color:#008cff; }
+.auth-form { display:none; flex-direction:column; gap:15px; }
+.auth-form.active { display:flex; }
+
+/* ===== 5. FORM ===== */
+.form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:15px; }
+.form-group label { font-size:0.8rem; font-weight:700; color:#64748b; text-transform:uppercase; }
+.form-group input { padding:12px; border-radius:8px; border:1px solid #e2e8f0; background:#f8fafc; color:#1e293b; font-size:0.95rem; outline:none; width:100%; }
+.form-group input:focus { border-color:#008cff; box-shadow:0 0 0 3px rgba(0,140,255,0.15); }
+.signup-link { text-align:center; font-size:0.9rem; color:#64748b; }
+.signup-link a { color:#008cff; text-decoration:none; font-weight:700; }
+
+/* ===== 6. TOAST ===== */
+.toast-container { position:fixed; top:90px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; }
+
+/* ===== 7. MOBILE ===== */
+@media (max-width:480px){
+    .auth-card-container{ padding:25px 20px; }
+}
