@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking - DreamDestinations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div id="loader" class="loader-overlay" style="display:none;"><div class="loader-spinner"></div></div>
+    <div id="toast-container" class="toast-container"></div>
+
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-icon">✈️</span>
+                <span class="logo-text">Dream<span>Destinations</span></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="flights.html">Flights</a>
+                <a href="hotels.html" class="active">Hotels</a>
+                <a href="trains.html">Trains</a>
+                <a href="buses.html">Buses</a>
+                <a href="cabs.html">Cabs</a>
+                <a href="holidays.html">Holidays</a>
+                <a href="bookings.html">My Bookings</a>
+            </nav>
+            <div class="nav-actions">
+                <div class="nav-actions"><a href="login.html" class="btn btn-primary btn-sm">Login / Signup</a></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <div class="container">
+
+            <div class="page-header-banner">
+                <h1>Hotel Stays & Resorts</h1>
+                <p>Handpicked luxury stays, boutique hotels, and cozy villas.</p>
+            </div>
+
+            <!-- SEARCH BOX - Same as Screenshot -->
+            <div class="search-modifier-card">
+                <form action="hotels.html" method="get" class="inline-search-grid">
+                    <div>
+                        <label>DESTINATION CITY</label>
+                        <input type="text" name="city" value="Goa" required>
+                    </div>
+                    <div>
+                        <label>CHECK-IN</label>
+                        <input type="date" name="checkin" value="2026-12-02" required>
+                    </div>
+                    <div>
+                        <label>CHECK-OUT</label>
+                        <input type="date" name="checkout" value="2026-12-03" required>
+                    </div>
+                    <div>
+                        <a type="submit" class="btn btn-primary" href="hotels.html">Search Hotels</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- FILTERS + HOTELS -->
+            <div class="hotels-layout">
+
+                <!-- LEFT FILTERS - Same as Screenshot -->
+                <div class="hotels-filter">
+                    <h3>Filter Hotels</h3>
+
+                    <h4>Star Rating</h4>
+                    <label><input type="checkbox" checked> 5 Star Luxury</label><br>
+                    <label><input type="checkbox" checked> 4 Star Premium</label><br>
+                    <label><input type="checkbox" checked> 3 Star Comfort</label><br><br>
+
+                    <h4>Amenities</h4>
+                    <label><input type="checkbox"> Swimming Pool</label><br>
+                    <label><input type="checkbox"> Free WiFi</label><br>
+                    <label><input type="checkbox"> Spa & Wellness</label><br>
+                    <label><input type="checkbox"> Beachfront</label><br><br>
+
+                    <h4>Sort By Price</h4>
+                    <label><input type="radio" name="sort" checked> Price: Low to High</label><br>
+                    <label><input type="radio" name="sort"> Price: High to Low</label><br>
+                </div>
+
+                <!-- RIGHT HOTELS - 15 BOXES -->
+                <div class="hotels-list">
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>Taj Fort Aguada Resort & Spa • Goa</h3>
+                            <p>⭐ 5 Star &nbsp; | &nbsp; Candolim Beach &nbsp; | &nbsp; Beachfront</p>
+                            <span>Free WiFi • Swimming Pool • Spa • Breakfast Included</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹12,999</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>The Leela Goa • Goa</h3>
+                            <p>⭐ 5 Star &nbsp; | &nbsp; Cavelossim Beach &nbsp; | &nbsp; Beachfront</p>
+                            <span>Free WiFi • Swimming Pool • Spa • Breakfast Included</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹11,499</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>W Goa • Goa</h3>
+                            <p>⭐ 5 Star &nbsp; | &nbsp; Vagator Beach &nbsp; | &nbsp; Beachfront</p>
+                            <span>Free WiFi • Swimming Pool • Spa • Breakfast Included</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹10,999</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>Grand Hyatt Goa • Goa</h3>
+                            <p>⭐ 5 Star &nbsp; | &nbsp; Bambolim Beach &nbsp; | &nbsp; Beachfront</p>
+                            <span>Free WiFi • Swimming Pool • Spa • Breakfast Included</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹9,999</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>Park Hyatt Goa Resort • Goa</h3>
+                            <p>⭐ 5 Star &nbsp; | &nbsp; Arossim Beach &nbsp; | &nbsp; Beachfront</p>
+                            <span>Free WiFi • Swimming Pool • Spa • Breakfast Included</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹9,499</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>Novotel Goa Candolim • Goa</h3>
+                            <p>⭐ 4 Star &nbsp; | &nbsp; Candolim &nbsp; | &nbsp; 500m to Beach</p>
+                            <span>Free WiFi • Swimming Pool • Breakfast Included</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹7,999</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>Holiday Inn Resort Goa • Goa</h3>
+                            <p>⭐ 4 Star &nbsp; | &nbsp; Cavelossim &nbsp; | &nbsp; Beachfront</p>
+                            <span>Free WiFi • Swimming Pool • Spa • Breakfast Included</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹7,499</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>Radisson Blu Resort Goa • Goa</h3>
+                            <p>⭐ 4 Star &nbsp; | &nbsp; Cavelossim &nbsp; | &nbsp; Beachfront</p>
+                            <span>Free WiFi • Swimming Pool • Spa • Breakfast Included</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹6,999</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>DoubleTree by Hilton Goa • Goa</h3>
+                            <p>⭐ 4 Star &nbsp; | &nbsp; Panaji &nbsp; | &nbsp; City Centre</p>
+                            <span>Free WiFi • Swimming Pool • Breakfast Included</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹6,499</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>Fairfield by Marriott Goa • Goa</h3>
+                            <p>⭐ 4 Star &nbsp; | &nbsp; Benaulim &nbsp; | &nbsp; 800m to Beach</p>
+                            <span>Free WiFi • Swimming Pool • Breakfast Included</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹5,999</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>Resort Rio • Goa</h3>
+                            <p>⭐ 4 Star &nbsp; | &nbsp; Arpora &nbsp; | &nbsp; River View</p>
+                            <span>Free WiFi • Swimming Pool • Spa • Breakfast Included</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹5,499</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>Neelam The Grand • Goa</h3>
+                            <p>⭐ 3 Star &nbsp; | &nbsp; Calangute &nbsp; | &nbsp; 300m to Beach</p>
+                            <span>Free WiFi • Swimming Pool • Breakfast Included</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹4,999</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>Hotel Calangute Towers • Goa</h3>
+                            <p>⭐ 3 Star &nbsp; | &nbsp; Calangute &nbsp; | &nbsp; 200m to Beach</p>
+                            <span>Free WiFi • Swimming Pool</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹4,299</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>OYO Townhouse Baga • Goa</h3>
+                            <p>⭐ 3 Star &nbsp; | &nbsp; Baga &nbsp; | &nbsp; 400m to Beach</p>
+                            <span>Free WiFi • Breakfast Included</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹3,499</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <div class="hotel-box">
+                        <div class="hotel-left">
+                            <h3>FabHotel Prime Anjuna • Goa</h3>
+                            <p>⭐ 3 Star &nbsp; | &nbsp; Anjuna &nbsp; | &nbsp; 600m to Beach</p>
+                            <span>Free WiFi • Breakfast Included</span>
+                        </div>
+                        <div class="hotel-right">
+                            <h2>₹2,999</h2>
+                            <span>/ night</span>
+                            <a href="hotel-booking.html" class="book-btn">Book Now</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 DreamDestinations. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
