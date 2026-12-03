@@ -584,3 +584,409 @@ body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidd
 @media (max-width:480px){
     .auth-card-container{ padding:25px 20px; }
 }
+
+
+
+/* ===== 1. BASE ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', sans-serif; }
+body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidden; }
+.container { width:100%; max-width:1200px; margin:0 auto; padding:0 20px; }
+
+/* ===== 2. NAVBAR ===== */
+.navbar { position:sticky; top:0; left:0; width:100%; background:rgba(255,255,255,0.85); backdrop-filter:blur(12px); border-bottom:1px solid #e2e8f0; z-index:1000; }
+.nav-container { display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; padding:15px 20px; }
+.brand-logo { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:1.4rem; color:#1e293b; }
+.logo-text span { color:#008cff; }
+.nav-links { display:flex; gap:24px; align-items:center; }
+.nav-links a { text-decoration:none; color:#64748b; font-weight:500; font-size:0.95rem; }
+.nav-links a:hover, .nav-links a.active { color:#008cff; }
+.nav-actions { display:flex; align-items:center; gap:15px; }
+
+/* ===== 3. BUTTONS ===== */
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 24px; font-weight:600; font-size:0.95rem; border-radius:8px; border:none; cursor:pointer; text-decoration:none; }
+.btn-primary { background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; box-shadow:0 4px 15px rgba(0,140,255,0.3); }
+.btn-primary:hover { transform:translateY(-2px); }
+.btn-sm { padding:6px 16px; font-size:0.85rem; }
+
+/* ===== 4. PAGE HEADER + SEARCH MODIFIER ===== */
+.page-container { padding:40px 20px; min-height:80vh; }
+.page-header-banner { margin-bottom:30px; }
+.page-header-banner h1 { font-size:2.2rem; font-weight:800; margin-bottom:5px; }
+.page-header-banner p { color:#64748b; }
+.search-modifier-card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); margin-bottom:30px; }
+.inline-search-grid { display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:15px; align-items:end; }
+.inline-search-grid label { display:block; font-size:0.8rem; font-weight:700; color:#64748b; text-transform:uppercase; margin-bottom:6px; }
+.inline-search-grid input { width:100%; padding:12px; border-radius:8px; border:1px solid #e2e8f0; background:#f8fafc; font-size:0.95rem; outline:none; }
+.inline-search-grid input:focus { border-color:#008cff; box-shadow:0 0 0 3px rgba(0,140,255,0.15); }
+
+/* ===== 5. FLIGHTS LAYOUT - MAIN PART ===== */
+.flights-layout { display:flex; gap:25px; align-items:flex-start; }
+.flights-filter { flex:0 0 260px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; position:sticky; top:90px; }
+.flights-filter h3 { font-size:1.1rem; margin-bottom:15px; }
+.flights-filter h4 { font-size:0.9rem; margin:15px 0 8px 0; color:#1e293b; }
+.flights-filter label { display:block; font-size:0.9rem; color:#64748b; margin-bottom:6px; cursor:pointer; }
+.flights-filter input { margin-right:8px; accent-color:#008cff; }
+.flights-list { flex:1; display:flex; flex-direction:column; gap:15px; }
+.flight-box { display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); }
+.flight-box:hover { border-color:#008cff; }
+.flight-left h3 { font-size:1.05rem; margin-bottom:5px; }
+.flight-left p { color:#64748b; font-size:0.9rem; margin-bottom:5px; }
+.flight-left span { font-size:0.8rem; background:#f1f5f9; color:#64748b; padding:4px 10px; border-radius:20px; display:inline-block; }
+.flight-right { text-align:right; min-width:130px; }
+.flight-right h2 { font-size:1.5rem; color:#008cff; margin-bottom:10px; }
+.book-btn { display:inline-flex; align-items:center; justify-content:center; padding:8px 20px; font-weight:600; font-size:0.9rem; border-radius:8px; background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; text-decoration:none; }
+.book-btn:hover { transform:translateY(-2px); }
+
+/* ===== 6. LOADER + TOAST + FOOTER ===== */
+.loader-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:#fff; display:flex; align-items:center; justify-content:center; z-index:9999; }
+.loader-spinner { width:50px; height:50px; border:4px solid #e2e8f0; border-top:4px solid #008cff; border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+.toast-container { position:fixed; top:90px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; }
+.footer { background:#0f172a; color:#94a3b8; padding:60px 0 20px 0; }
+.footer-bottom { border-top:1px solid #334155; padding-top:20px; text-align:center; font-size:0.85rem; }
+
+/* ===== 7. MOBILE ===== */
+@media (max-width:900px){
+    .flights-layout{ flex-direction:column; }
+    .flights-filter{ flex:none; width:100%; position:static; }
+    .inline-search-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:768px){
+    .nav-container{ flex-direction:column; gap:12px; }
+    .nav-links{ flex-wrap:wrap; justify-content:center; gap:12px; }
+    .inline-search-grid{ grid-template-columns:1fr; }
+    .flight-box{ flex-direction:column; align-items:flex-start; gap:15px; }
+    .flight-right{ text-align:left; }
+}
+
+
+
+
+/* ===== 1. BASE ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', sans-serif; }
+body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidden; }
+
+/* ===== 2. NAVBAR ===== */
+.navbar { position:sticky; top:0; left:0; width:100%; background:rgba(255,255,255,0.85); backdrop-filter:blur(12px); border-bottom:1px solid #e2e8f0; z-index:1000; }
+.nav-container { display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; padding:15px 20px; }
+.brand-logo { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:1.4rem; color:#1e293b; }
+.logo-text span { color:#008cff; }
+.nav-links { display:flex; gap:24px; align-items:center; }
+.nav-links a { text-decoration:none; color:#64748b; font-weight:500; font-size:0.95rem; }
+.nav-links a:hover, .nav-links a.active { color:#008cff; }
+.nav-actions { display:flex; align-items:center; gap:15px; }
+.theme-btn { background:#f8fafc; border:1px solid #e2e8f0; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1rem; }
+
+/* ===== 3. BUTTONS ===== */
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 24px; font-weight:600; font-size:0.95rem; border-radius:8px; border:none; cursor:pointer; text-decoration:none; }
+.btn-primary { background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; box-shadow:0 4px 15px rgba(0,140,255,0.3); }
+.btn-primary:hover { transform:translateY(-2px); }
+.btn-outline { background:transparent; border:1px solid #e2e8f0; color:#1e293b; }
+.btn-outline:hover { border-color:#008cff; color:#008cff; }
+.btn-sm { padding:6px 16px; font-size:0.85rem; }
+
+/* ===== 4. MODAL - MAIN PART OF THIS PAGE ===== */
+.modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.6); backdrop-filter:blur(5px); display:flex; align-items:center; justify-content:center; z-index:2000; padding:20px; }
+.modal-card { background:#fff; width:100%; max-width:500px; padding:30px; border-radius:16px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); border:1px solid #e2e8f0; max-height:90vh; overflow-y:auto; }
+.modal-card h2 { margin-bottom:20px; font-size:1.5rem; color:#1e293b; }
+#modal-item-summary { margin-bottom:20px; padding:15px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; font-size:0.95rem; }
+#modal-item-summary p { color:#1e293b; line-height:1.7; }
+
+/* ===== 5. FORM INSIDE MODAL ===== */
+.form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:15px; }
+.form-group label { font-size:0.8rem; font-weight:700; color:#64748b; text-transform:uppercase; }
+.form-group input, .form-group select { padding:12px; border-radius:8px; border:1px solid #e2e8f0; background:#f8fafc; font-size:0.95rem; outline:none; width:100%; }
+.form-group input:focus, .form-group select:focus { border-color:#008cff; box-shadow:0 0 0 3px rgba(0,140,255,0.15); }
+.promo-row { display:flex; gap:10px; }
+.promo-row input { flex:1; }
+
+/* ===== 6. PRICING + ACTIONS ===== */
+.modal-pricing-summary { margin:20px 0; padding:15px; background:rgba(0,140,255,0.05); border-radius:8px; font-size:1rem; }
+.modal-pricing-summary p { display:flex; justify-content:space-between; margin-bottom:5px; }
+.modal-actions { display:flex; justify-content:flex-end; gap:15px; }
+
+/* ===== 7. LOADER + TOAST ===== */
+.loader-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:#fff; display:flex; align-items:center; justify-content:center; z-index:9999; }
+.loader-spinner { width:50px; height:50px; border:4px solid #e2e8f0; border-top:4px solid #008cff; border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+.toast-container { position:fixed; top:90px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; }
+
+/* ===== 8. MOBILE ===== */
+@media (max-width:768px){
+    .nav-container{ flex-direction:column; gap:12px; }
+    .nav-links{ flex-wrap:wrap; justify-content:center; gap:12px; }
+    .modal-card{ padding:20px; }
+    .modal-actions{ flex-direction:column; }
+    .modal-actions .btn{ width:100%; }
+}
+
+
+/* ===== 1. BASE ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', sans-serif; }
+body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidden; }
+.container { width:100%; max-width:1200px; margin:0 auto; padding:0 20px; }
+
+/* ===== 2. NAVBAR ===== */
+.navbar { position:sticky; top:0; left:0; width:100%; background:rgba(255,255,255,0.85); backdrop-filter:blur(12px); border-bottom:1px solid #e2e8f0; z-index:1000; }
+.nav-container { display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; padding:15px 20px; }
+.brand-logo { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:1.4rem; color:#1e293b; }
+.logo-text span { color:#008cff; }
+.nav-links { display:flex; gap:24px; align-items:center; }
+.nav-links a { text-decoration:none; color:#64748b; font-weight:500; font-size:0.95rem; }
+.nav-links a:hover, .nav-links a.active { color:#008cff; }
+.nav-actions { display:flex; align-items:center; gap:15px; }
+
+/* ===== 3. BUTTONS ===== */
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 24px; font-weight:600; font-size:0.95rem; border-radius:8px; border:none; cursor:pointer; text-decoration:none; }
+.btn-primary { background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; box-shadow:0 4px 15px rgba(0,140,255,0.3); }
+.btn-primary:hover { transform:translateY(-2px); }
+.btn-sm { padding:6px 16px; font-size:0.85rem; }
+
+/* ===== 4. PAGE HEADER + SEARCH MODIFIER ===== */
+.page-container { padding:40px 20px; min-height:80vh; }
+.page-header-banner { margin-bottom:30px; }
+.page-header-banner h1 { font-size:2.2rem; font-weight:800; margin-bottom:5px; }
+.page-header-banner p { color:#64748b; }
+.search-modifier-card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); margin-bottom:30px; }
+.inline-search-grid { display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:15px; align-items:end; }
+.inline-search-grid label { display:block; font-size:0.8rem; font-weight:700; color:#64748b; text-transform:uppercase; margin-bottom:6px; }
+.inline-search-grid input { width:100%; padding:12px; border-radius:8px; border:1px solid #e2e8f0; background:#f8fafc; font-size:0.95rem; outline:none; }
+.inline-search-grid input:focus { border-color:#008cff; box-shadow:0 0 0 3px rgba(0,140,255,0.15); }
+
+/* ===== 5. HOTELS LAYOUT - MAIN PART ===== */
+.hotels-layout { display:flex; gap:25px; align-items:flex-start; }
+.hotels-filter { flex:0 0 260px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; position:sticky; top:90px; }
+.hotels-filter h3 { font-size:1.1rem; margin-bottom:15px; }
+.hotels-filter h4 { font-size:0.9rem; margin:15px 0 8px 0; color:#1e293b; }
+.hotels-filter label { display:block; font-size:0.9rem; color:#64748b; margin-bottom:6px; cursor:pointer; }
+.hotels-filter input { margin-right:8px; accent-color:#008cff; }
+.hotels-list { flex:1; display:flex; flex-direction:column; gap:15px; }
+.hotel-box { display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); }
+.hotel-box:hover { border-color:#008cff; }
+.hotel-left h3 { font-size:1.05rem; margin-bottom:5px; }
+.hotel-left p { color:#64748b; font-size:0.9rem; margin-bottom:5px; }
+.hotel-left span { font-size:0.8rem; background:#f1f5f9; color:#64748b; padding:4px 10px; border-radius:20px; display:inline-block; }
+.hotel-right { text-align:right; min-width:130px; }
+.hotel-right h2 { font-size:1.5rem; color:#008cff; }
+.hotel-right span { display:block; font-size:0.8rem; color:#64748b; margin-bottom:10px; }
+.book-btn { display:inline-flex; align-items:center; justify-content:center; padding:8px 20px; font-weight:600; font-size:0.9rem; border-radius:8px; background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; text-decoration:none; }
+.book-btn:hover { transform:translateY(-2px); }
+
+/* ===== 6. LOADER + TOAST + FOOTER ===== */
+.loader-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:#fff; display:flex; align-items:center; justify-content:center; z-index:9999; }
+.loader-spinner { width:50px; height:50px; border:4px solid #e2e8f0; border-top:4px solid #008cff; border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+.toast-container { position:fixed; top:90px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; }
+.footer { background:#0f172a; color:#94a3b8; padding:60px 0 20px 0; }
+.footer-bottom { border-top:1px solid #334155; padding-top:20px; text-align:center; font-size:0.85rem; }
+
+/* ===== 7. MOBILE ===== */
+@media (max-width:900px){
+    .hotels-layout{ flex-direction:column; }
+    .hotels-filter{ flex:none; width:100%; position:static; }
+    .inline-search-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:768px){
+    .nav-container{ flex-direction:column; gap:12px; }
+    .nav-links{ flex-wrap:wrap; justify-content:center; gap:12px; }
+    .inline-search-grid{ grid-template-columns:1fr; }
+    .hotel-box{ flex-direction:column; align-items:flex-start; gap:15px; }
+    .hotel-right{ text-align:left; }
+}
+
+
+
+/* ===== 1. BASE ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', sans-serif; }
+body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidden; }
+
+/* ===== 2. NAVBAR ===== */
+.navbar { position:sticky; top:0; left:0; width:100%; background:rgba(255,255,255,0.85); backdrop-filter:blur(12px); border-bottom:1px solid #e2e8f0; z-index:1000; }
+.nav-container { display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; padding:15px 20px; }
+.brand-logo { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:1.4rem; color:#1e293b; }
+.logo-text span { color:#008cff; }
+.nav-links { display:flex; gap:24px; align-items:center; }
+.nav-links a { text-decoration:none; color:#64748b; font-weight:500; font-size:0.95rem; }
+.nav-links a:hover, .nav-links a.active { color:#008cff; }
+.nav-actions { display:flex; align-items:center; gap:15px; }
+.theme-btn { background:#f8fafc; border:1px solid #e2e8f0; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1rem; }
+
+/* ===== 3. BUTTONS ===== */
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 24px; font-weight:600; font-size:0.95rem; border-radius:8px; border:none; cursor:pointer; text-decoration:none; }
+.btn-primary { background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; box-shadow:0 4px 15px rgba(0,140,255,0.3); }
+.btn-primary:hover { transform:translateY(-2px); }
+.btn-outline { background:transparent; border:1px solid #e2e8f0; color:#1e293b; }
+.btn-outline:hover { border-color:#008cff; color:#008cff; }
+.btn-sm { padding:6px 16px; font-size:0.85rem; }
+
+/* ===== 4. MODAL - MAIN PART OF THIS PAGE ===== */
+.modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.6); backdrop-filter:blur(5px); display:flex; align-items:center; justify-content:center; z-index:2000; padding:20px; }
+.modal-card { background:#fff; width:100%; max-width:500px; padding:30px; border-radius:16px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); border:1px solid #e2e8f0; max-height:90vh; overflow-y:auto; }
+.modal-card h2 { margin-bottom:20px; font-size:1.5rem; color:#1e293b; }
+#modal-item-summary { margin-bottom:20px; padding:15px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; font-size:0.95rem; }
+#modal-item-summary p { color:#1e293b; line-height:1.7; }
+
+/* ===== 5. FORM INSIDE MODAL ===== */
+.form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:15px; }
+.form-group label { font-size:0.8rem; font-weight:700; color:#64748b; text-transform:uppercase; }
+.form-group input, .form-group select { padding:12px; border-radius:8px; border:1px solid #e2e8f0; background:#f8fafc; font-size:0.95rem; outline:none; width:100%; }
+.form-group input:focus, .form-group select:focus { border-color:#008cff; box-shadow:0 0 0 3px rgba(0,140,255,0.15); }
+.promo-row { display:flex; gap:10px; }
+.promo-row input { flex:1; }
+
+/* ===== 6. PRICING + ACTIONS ===== */
+.modal-pricing-summary { margin:20px 0; padding:15px; background:rgba(0,140,255,0.05); border-radius:8px; font-size:1rem; }
+.modal-pricing-summary p { display:flex; justify-content:space-between; margin-bottom:5px; }
+.modal-actions { display:flex; justify-content:flex-end; gap:15px; }
+
+/* ===== 7. LOADER + TOAST ===== */
+.loader-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:#fff; display:flex; align-items:center; justify-content:center; z-index:9999; }
+.loader-spinner { width:50px; height:50px; border:4px solid #e2e8f0; border-top:4px solid #008cff; border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+.toast-container { position:fixed; top:90px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; }
+
+/* ===== 8. MOBILE ===== */
+@media (max-width:768px){
+    .nav-container{ flex-direction:column; gap:12px; }
+    .nav-links{ flex-wrap:wrap; justify-content:center; gap:12px; }
+    .modal-card{ padding:20px; }
+    .modal-actions{ flex-direction:column; }
+    .modal-actions .btn{ width:100%; }
+}
+
+
+
+
+
+/* ===== 1. BASE ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', sans-serif; }
+body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidden; }
+.container { width:100%; max-width:1200px; margin:0 auto; padding:0 20px; }
+
+/* ===== 2. NAVBAR ===== */
+.navbar { position:sticky; top:0; left:0; width:100%; background:rgba(255,255,255,0.85); backdrop-filter:blur(12px); border-bottom:1px solid #e2e8f0; z-index:1000; }
+.nav-container { display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; padding:15px 20px; }
+.brand-logo { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:1.4rem; color:#1e293b; }
+.logo-text span { color:#008cff; }
+.nav-links { display:flex; gap:24px; align-items:center; }
+.nav-links a { text-decoration:none; color:#64748b; font-weight:500; font-size:0.95rem; }
+.nav-links a:hover, .nav-links a.active { color:#008cff; }
+.nav-actions { display:flex; align-items:center; gap:15px; }
+
+/* ===== 3. BUTTONS ===== */
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 24px; font-weight:600; font-size:0.95rem; border-radius:8px; border:none; cursor:pointer; text-decoration:none; }
+.btn-primary { background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; box-shadow:0 4px 15px rgba(0,140,255,0.3); }
+.btn-primary:hover { transform:translateY(-2px); }
+.btn-sm { padding:6px 16px; font-size:0.85rem; }
+
+/* ===== 4. PAGE HEADER + SEARCH MODIFIER ===== */
+.page-container { padding:40px 20px; min-height:80vh; }
+.page-header-banner { margin-bottom:30px; }
+.page-header-banner h1 { font-size:2.2rem; font-weight:800; margin-bottom:5px; }
+.page-header-banner p { color:#64748b; }
+.search-modifier-card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); margin-bottom:30px; }
+.inline-search-grid { display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:15px; align-items:end; }
+.inline-search-grid label { display:block; font-size:0.8rem; font-weight:700; color:#64748b; text-transform:uppercase; margin-bottom:6px; }
+.inline-search-grid input { width:100%; padding:12px; border-radius:8px; border:1px solid #e2e8f0; background:#f8fafc; font-size:0.95rem; outline:none; }
+.inline-search-grid input:focus { border-color:#008cff; box-shadow:0 0 0 3px rgba(0,140,255,0.15); }
+
+/* ===== 5. TRAINS LAYOUT - MAIN PART ===== */
+.trains-layout { display:flex; gap:25px; align-items:flex-start; }
+.trains-filter { flex:0 0 260px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; position:sticky; top:90px; }
+.trains-filter h3 { font-size:1.1rem; margin-bottom:15px; }
+.trains-filter h4 { font-size:0.9rem; margin:15px 0 8px 0; color:#1e293b; }
+.trains-filter label { display:block; font-size:0.9rem; color:#64748b; margin-bottom:6px; cursor:pointer; }
+.trains-filter input { margin-right:8px; accent-color:#008cff; }
+.trains-list { flex:1; display:flex; flex-direction:column; gap:15px; }
+.train-box { display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); }
+.train-box:hover { border-color:#008cff; }
+.train-left h3 { font-size:1.05rem; margin-bottom:5px; }
+.train-left p { color:#64748b; font-size:0.9rem; margin-bottom:5px; }
+.train-left span { font-size:0.8rem; background:#f1f5f9; color:#64748b; padding:4px 10px; border-radius:20px; display:inline-block; }
+.train-right { text-align:right; min-width:130px; }
+.train-right h2 { font-size:1.5rem; color:#008cff; }
+.train-right span { display:block; font-size:0.8rem; color:#64748b; margin-bottom:10px; }
+.book-btn { display:inline-flex; align-items:center; justify-content:center; padding:8px 20px; font-weight:600; font-size:0.9rem; border-radius:8px; background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; text-decoration:none; }
+.book-btn:hover { transform:translateY(-2px); }
+
+/* ===== 6. LOADER + TOAST + FOOTER ===== */
+.loader-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:#fff; display:flex; align-items:center; justify-content:center; z-index:9999; }
+.loader-spinner { width:50px; height:50px; border:4px solid #e2e8f0; border-top:4px solid #008cff; border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+.toast-container { position:fixed; top:90px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; }
+.footer { background:#0f172a; color:#94a3b8; padding:60px 0 20px 0; }
+.footer-bottom { border-top:1px solid #334155; padding-top:20px; text-align:center; font-size:0.85rem; }
+
+/* ===== 7. MOBILE ===== */
+@media (max-width:900px){
+    .trains-layout{ flex-direction:column; }
+    .trains-filter{ flex:none; width:100%; position:static; }
+    .inline-search-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:768px){
+    .nav-container{ flex-direction:column; gap:12px; }
+    .nav-links{ flex-wrap:wrap; justify-content:center; gap:12px; }
+    .inline-search-grid{ grid-template-columns:1fr; }
+    .train-box{ flex-direction:column; align-items:flex-start; gap:15px; }
+    .train-right{ text-align:left; }
+}
+
+
+
+/* ===== 1. BASE ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', sans-serif; }
+body { background-color:#f8fafc; color:#1e293b; line-height:1.6; overflow-x:hidden; }
+
+/* ===== 2. NAVBAR ===== */
+.navbar { position:sticky; top:0; left:0; width:100%; background:rgba(255,255,255,0.85); backdrop-filter:blur(12px); border-bottom:1px solid #e2e8f0; z-index:1000; }
+.nav-container { display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; padding:15px 20px; }
+.brand-logo { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:1.4rem; color:#1e293b; }
+.logo-text span { color:#008cff; }
+.nav-links { display:flex; gap:24px; align-items:center; }
+.nav-links a { text-decoration:none; color:#64748b; font-weight:500; font-size:0.95rem; }
+.nav-links a:hover, .nav-links a.active { color:#008cff; }
+.nav-actions { display:flex; align-items:center; gap:15px; }
+.theme-btn { background:#f8fafc; border:1px solid #e2e8f0; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1rem; }
+
+/* ===== 3. BUTTONS ===== */
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 24px; font-weight:600; font-size:0.95rem; border-radius:8px; border:none; cursor:pointer; text-decoration:none; }
+.btn-primary { background:linear-gradient(135deg,#008cff,#0056b3); color:#fff; box-shadow:0 4px 15px rgba(0,140,255,0.3); }
+.btn-primary:hover { transform:translateY(-2px); }
+.btn-outline { background:transparent; border:1px solid #e2e8f0; color:#1e293b; }
+.btn-outline:hover { border-color:#008cff; color:#008cff; }
+.btn-sm { padding:6px 16px; font-size:0.85rem; }
+
+/* ===== 4. MODAL - MAIN PART OF THIS PAGE ===== */
+.modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.6); backdrop-filter:blur(5px); display:flex; align-items:center; justify-content:center; z-index:2000; padding:20px; }
+.modal-card { background:#fff; width:100%; max-width:500px; padding:30px; border-radius:16px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); border:1px solid #e2e8f0; max-height:90vh; overflow-y:auto; }
+.modal-card h2 { margin-bottom:20px; font-size:1.5rem; color:#1e293b; }
+#modal-item-summary { margin-bottom:20px; padding:15px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; font-size:0.95rem; }
+#modal-item-summary p { color:#1e293b; line-height:1.7; }
+
+/* ===== 5. FORM INSIDE MODAL ===== */
+.form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:15px; }
+.form-group label { font-size:0.8rem; font-weight:700; color:#64748b; text-transform:uppercase; }
+.form-group input, .form-group select { padding:12px; border-radius:8px; border:1px solid #e2e8f0; background:#f8fafc; font-size:0.95rem; outline:none; width:100%; }
+.form-group input:focus, .form-group select:focus { border-color:#008cff; box-shadow:0 0 0 3px rgba(0,140,255,0.15); }
+.promo-row { display:flex; gap:10px; }
+.promo-row input { flex:1; }
+
+/* ===== 6. PRICING + ACTIONS ===== */
+.modal-pricing-summary { margin:20px 0; padding:15px; background:rgba(0,140,255,0.05); border-radius:8px; font-size:1rem; }
+.modal-pricing-summary p { display:flex; justify-content:space-between; margin-bottom:5px; }
+.modal-actions { display:flex; justify-content:flex-end; gap:15px; }
+
+/* ===== 7. LOADER + TOAST ===== */
+.loader-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:#fff; display:flex; align-items:center; justify-content:center; z-index:9999; }
+.loader-spinner { width:50px; height:50px; border:4px solid #e2e8f0; border-top:4px solid #008cff; border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+.toast-container { position:fixed; top:90px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; }
+
+/* ===== 8. MOBILE ===== */
+@media (max-width:768px){
+    .nav-container{ flex-direction:column; gap:12px; }
+    .nav-links{ flex-wrap:wrap; justify-content:center; gap:12px; }
+    .modal-card{ padding:20px; }
+    .modal-actions{ flex-direction:column; }
+    .modal-actions .btn{ width:100%; }
+}
